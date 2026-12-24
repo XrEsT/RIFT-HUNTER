@@ -13,6 +13,9 @@ var wave_number: int = 0
 var enemies_remaining: int = 0
 var _player: Node2D
 
+static func get_enemy_count_for_wave(base_count: int, requested_wave: int) -> int:
+	return maxi(1, maxi(1, base_count) + maxi(1, requested_wave) - 2)
+
 func _ready() -> void:
 	_player = get_node_or_null(player_path) as Node2D
 	if enemy_scene == null:
@@ -27,14 +30,17 @@ func _start_next_wave() -> void:
 	if not is_inside_tree():
 		return
 	wave_number += 1
-	enemies_remaining = maxi(1, enemies_per_wave + wave_number - 1)
+	enemies_remaining = get_enemy_count_for_wave(enemies_per_wave, wave_number)
 	wave_started.emit(wave_number, enemies_remaining)
 
 	for index in range(enemies_remaining):
 		var enemy := enemy_scene.instantiate() as Node2D
 		if enemy == null:
 			push_error("WaveDirector: enemy scene root must inherit Node2D")
-			return
+			enemies_remaining = index
+			if enemies_remaining == 0:
+				return
+			break
 		var angle := TAU * float(index) / float(enemies_remaining)
 		enemy.position = _player.position + Vector2(cos(angle), sin(angle)) * spawn_radius
 		add_child(enemy)
