@@ -21,7 +21,7 @@ func _ready() -> void:
 	_wave_director = get_node_or_null(wave_director_path)
 	if _wave_director != null:
 		_wave_director.connect("wave_started", _on_wave_started)
-		_update_wave_label(_wave_director.get("wave_number"))
+		_update_wave_label(int(_wave_director.get("wave_number")) )
 
 func _on_level_up(new_level: int) -> void:
 	_level_label.text = "LEVEL  %d" % new_level
