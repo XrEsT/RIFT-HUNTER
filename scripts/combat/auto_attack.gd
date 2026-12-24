@@ -26,7 +26,9 @@ static func find_nearest_target(candidates: Array, origin: Vector2, max_range: f
 	var nearest: Node2D = null
 	var nearest_distance_squared := max_range * max_range
 	for candidate in candidates:
-		if not candidate is Node2D or not candidate.has_method("is_alive") or not candidate.call("is_alive"):
+		if not (candidate is Node2D):
+			continue
+		if not candidate.has_method("is_alive") or not candidate.call("is_alive"):
 			continue
 		var distance_squared: float = origin.distance_squared_to(candidate.global_position)
 		if distance_squared <= nearest_distance_squared:
