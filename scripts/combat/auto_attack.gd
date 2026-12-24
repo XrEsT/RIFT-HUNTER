@@ -14,7 +14,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _player == null or not _player.has_method("is_moving"):
 		return
-	if _player.is_moving():
+	if _player.call("is_moving"):
 		return
 	_cooldown = maxf(0.0, _cooldown - delta)
 	if _cooldown <= 0.0 and try_attack():
@@ -26,7 +26,7 @@ static func find_nearest_target(candidates: Array, origin: Vector2, max_range: f
 	var nearest: Node2D = null
 	var nearest_distance_squared := max_range * max_range
 	for candidate in candidates:
-		if not candidate is Node2D or not candidate.has_method("is_alive") or not candidate.is_alive():
+		if not candidate is Node2D or not candidate.has_method("is_alive") or not candidate.call("is_alive"):
 			continue
 		var distance_squared: float = origin.distance_squared_to(candidate.global_position)
 		if distance_squared <= nearest_distance_squared:
@@ -36,11 +36,11 @@ static func find_nearest_target(candidates: Array, origin: Vector2, max_range: f
 	return nearest
 
 func try_attack() -> bool:
-	if _player == null or not _player.has_method("is_moving") or _player.is_moving():
+	if _player == null or not _player.has_method("is_moving") or _player.call("is_moving"):
 		return false
 	var candidates: Array = get_tree().get_nodes_in_group("enemies")
 	var target := find_nearest_target(candidates, _player.global_position, attack_range)
 	if target == null:
 		return false
-	target.take_damage(attack_damage)
+	target.call("take_damage", attack_damage)
 	return true
