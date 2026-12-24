@@ -1,9 +1,12 @@
 extends Node
 
+const ProjectileScene = preload("res://scenes/combat/projectile.tscn")
+
 @export var player_path: NodePath
 @export var attack_range: float = 260.0
 @export var attack_damage: float = 10.0
 @export var attack_interval: float = 0.65
+@export var projectile_speed: float = 520.0
 
 var _cooldown: float = 0.0
 var _player: Node2D
@@ -47,5 +50,11 @@ func try_attack() -> bool:
 	var target := find_nearest_target(candidates, _player.global_position, attack_range)
 	if target == null:
 		return false
-	target.call("take_damage", attack_damage)
+
+	var projectile := ProjectileScene.instantiate()
+	projectile.global_position = _player.global_position
+	projectile.set("target", target)
+	projectile.set("damage", attack_damage)
+	projectile.set("speed", projectile_speed)
+	get_tree().current_scene.add_child(projectile)
 	return true
