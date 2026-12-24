@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="ArenaFloor" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-310, -570, 310, -570, 310, 570, -310, 570)
+color = Color(0.105, 0.085, 0.145, 1)
+
+[node name="ArenaBorder" type="Line2D" parent="."]
+points = PackedVector2Array(-310, -570, 310, -570, 310, 570, -310, 570, -310, -570)
+width = 8.0
+default_color = Color(0.32, 0.24, 0.48, 1)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, 0)
+enabled = true
