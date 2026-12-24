@@ -18,6 +18,7 @@ func take_damage(amount: float) -> void:
 	if current_health <= 0.0:
 		_alive = false
 		died.emit()
+		queue_free()
 
 func is_alive() -> bool:
 	return _alive
