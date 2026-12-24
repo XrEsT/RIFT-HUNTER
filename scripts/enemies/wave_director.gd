@@ -44,6 +44,8 @@ func _start_next_wave() -> void:
 		var angle := TAU * float(index) / float(enemies_remaining)
 		enemy.position = _player.position + Vector2(cos(angle), sin(angle)) * spawn_radius
 		add_child(enemy)
+		if enemy.has_method("set_target"):
+			enemy.call("set_target", _player)
 		enemy.connect("died", _on_enemy_died)
 
 func _on_enemy_died(xp_reward: int) -> void:
