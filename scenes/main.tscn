@@ -27,7 +27,7 @@ position = Vector2(0, 0)
 joystick_path = NodePath("../HUD/VirtualJoystick")
 
 [node name="Enemy" parent="." instance=ExtResource("4_enemy")]
-position = Vector2(0, -300)
+position = Vector2(0, -220)
 
 [node name="AutoAttack" type="Node" parent="."]
 script = ExtResource("5_attack")
