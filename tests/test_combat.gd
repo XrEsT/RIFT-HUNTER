@@ -15,7 +15,7 @@ func _initialize() -> void:
 	assert(selected == near_enemy, "nearest living enemy should be selected")
 	assert(AutoAttack.find_nearest_target([far_enemy], Vector2.ZERO, 50.0) == null, "out-of-range enemy should not be selected")
 
-	near_enemy.take_damage(999.0)
-	assert(not near_enemy.is_alive(), "enemy should be dead after lethal damage")
+	near_enemy.call("take_damage", 999.0)
+	assert(not near_enemy.call("is_alive"), "enemy should be dead after lethal damage")
 	print("PASS: enemy health and nearest target contract")
 	quit()
