@@ -1,0 +1,45 @@
+# RIFT HUNTER
+
+2D Action Roguelite / Survival / RPG for Android, built with Godot 4 and GDScript.
+
+## Project direction
+
+- World: The Shattered Realms
+- Visual direction: Dark Fantasy
+- Target: Android, portrait orientation (9:16)
+- Combat: move with a virtual joystick; automatic attacks are suspended while moving and begin when the player stops.
+- Core run: arena → waves → experience → choose one of three upgrades → boss → rewards → permanent progression.
+
+## Current milestone
+
+The repository is being built in small, runnable milestones. The current foundation contains the Godot project configuration and a placeholder portrait arena. Player controls, combat, enemies and progression are not implemented yet.
+
+## Open in Godot
+
+1. Install a Godot 4.x stable release.
+2. Clone this repository and check out the `develop` branch.
+3. In Godot Project Manager, import the folder containing `project.godot`.
+4. Run the project with F6/F5 or the editor's Run Project button.
+
+## Local validation
+
+From the repository root:
+
+```bash
+godot --headless --editor --path . --quit
+godot --headless --path . --quit-after 3
+```
+
+The first command imports and parses project resources. The second smoke-tests startup of the configured main scene.
+
+## Android export prerequisites
+
+For local Android export, install the matching Godot 4 export templates, a supported JDK, and Android SDK command-line/build tools. Configure the Android SDK and Java SDK paths in Godot Editor Settings and install the Android export template matching the exact Godot editor version.
+
+CI packaging must use the same pinned Godot version and matching export templates. Do not commit keystores, passwords, signing credentials, or local SDK paths. Store release signing values in GitHub Actions secrets only when a signed release build is introduced.
+
+## Repository workflow
+
+- `main`: stable branch.
+- `develop`: integration branch for active work.
+- Keep changes small and verify the project before merging.
