@@ -33,5 +33,8 @@ jobs:
       - name: Run combat contract test
         run: godot --headless --path . --script res://tests/test_combat.gd
 
+      - name: Run progression contract test
+        run: godot --headless --path . --script res://tests/test_progression.gd
+
       - name: Smoke-test main scene startup
         run: godot --headless --path . --quit-after 3
