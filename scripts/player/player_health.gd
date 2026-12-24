@@ -1,6 +1,7 @@
 extends Node
 
 signal health_changed(current_health: float, maximum_health: float)
+signal damage_received(amount: float)
 signal died
 
 @export var max_health: float = 100.0
@@ -29,6 +30,7 @@ func take_damage(amount: float) -> bool:
 	if _dead or amount <= 0.0 or _invulnerability_remaining > 0.0:
 		return false
 	current_health = maxf(0.0, current_health - amount)
+	damage_received.emit(amount)
 	_invulnerability_remaining = maxf(0.0, invulnerability_duration)
 	health_changed.emit(current_health, max_health)
 	if current_health <= 0.0:
