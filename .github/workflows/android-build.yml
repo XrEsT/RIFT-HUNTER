@@ -67,14 +67,22 @@ jobs:
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
 
+      - name: Verify standard Android export templates
+        run: |
+          TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/4.5.1.stable"
+          test -s "$TEMPLATE_DIR/android_debug.apk"
+          test -s "$TEMPLATE_DIR/android_release.apk"
+          ls -lh "$TEMPLATE_DIR/android_debug.apk" "$TEMPLATE_DIR/android_release.apk"
+
       - name: Import project resources
         run: godot --headless --editor --path . --quit
 
-      - name: Install Android build template and export debug APK
+      - name: Export debug APK
         run: |
           mkdir -p build
-          godot --headless --path . --install-android-build-template --export-debug "Android" build/RIFT-HUNTER-debug.apk
+          godot --headless --path . --export-debug "Android" build/RIFT-HUNTER-debug.apk
           test -s build/RIFT-HUNTER-debug.apk
+          ls -lh build/RIFT-HUNTER-debug.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
