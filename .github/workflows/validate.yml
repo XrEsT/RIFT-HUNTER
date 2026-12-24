@@ -33,6 +33,9 @@ jobs:
       - name: Run combat contract test
         run: godot --headless --path . --script res://tests/test_combat.gd
 
+      - name: Run projectile contract test
+        run: godot --headless --path . --script res://tests/test_projectile.gd
+
       - name: Run progression contract test
         run: godot --headless --path . --script res://tests/test_progression.gd
 
