@@ -1,0 +1,30 @@
+name: Validate Godot project
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Import and headless startup
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.5.1
+          use-dotnet: false
+
+      - name: Import and parse project
+        run: godot --headless --editor --path . --quit
+
+      - name: Smoke-test main scene startup
+        run: godot --headless --path . --quit-after 3
