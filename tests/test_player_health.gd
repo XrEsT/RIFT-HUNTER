@@ -10,7 +10,10 @@ func _initialize() -> void:
 	health.initialize_health()
 
 	assert(is_equal_approx(health.current_health, 100.0), "player should start at maximum health")
+	var damage_events: Array[float] = []
+	health.damage_received.connect(func(amount: float): damage_events.append(amount))
 	assert(health.take_damage(25.0), "first valid hit should be accepted")
+	assert(damage_events == [25.0], "accepted damage should emit one feedback event")
 	assert(is_equal_approx(health.current_health, 75.0), "accepted hit should reduce health")
 	assert(not health.take_damage(25.0), "damage during invulnerability should be rejected")
 	assert(is_equal_approx(health.current_health, 75.0), "rejected hit must not reduce health")
