@@ -6,10 +6,10 @@ func _initialize() -> void:
 	var upgrades := UpgradeSystem.new()
 	var choices: Array[Dictionary] = upgrades.get_random_choices(3, 12345)
 	assert(choices.size() == 3, "level-up should offer exactly three upgrades")
-	var ids: Array[String] = []
+	var unique_ids: Dictionary = {}
 	for choice in choices:
-		ids.append(str(choice.id))
-	assert(ids.size() == ids.duplicate().size(), "upgrade choices must not contain duplicates")
+		assert(not unique_ids.has(choice.id), "upgrade choices must not contain duplicates")
+		unique_ids[choice.id] = true
 
 	var player := CharacterBody2D.new()
 	player.set_script(load("res://scripts/player/player_controller.gd"))
