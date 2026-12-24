@@ -29,5 +29,8 @@ jobs:
       - name: Run joystick contract test
         run: godot --headless --path . --script res://tests/test_joystick.gd
 
+      - name: Run combat contract test
+        run: godot --headless --path . --script res://tests/test_combat.gd
+
       - name: Smoke-test main scene startup
         run: godot --headless --path . --quit-after 3
