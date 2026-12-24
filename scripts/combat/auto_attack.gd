@@ -14,11 +14,14 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _player == null or not _player.has_method("is_moving"):
 		return
-	if _player.call("is_moving"):
+	if not can_attack(_player.call("is_moving")):
 		return
 	_cooldown = maxf(0.0, _cooldown - delta)
 	if _cooldown <= 0.0 and try_attack():
 		_cooldown = maxf(attack_interval, 0.05)
+
+static func can_attack(is_player_moving: bool) -> bool:
+	return not is_player_moving
 
 static func find_nearest_target(candidates: Array, origin: Vector2, max_range: float) -> Node2D:
 	if max_range <= 0.0:
@@ -38,7 +41,7 @@ static func find_nearest_target(candidates: Array, origin: Vector2, max_range: f
 	return nearest
 
 func try_attack() -> bool:
-	if _player == null or not _player.has_method("is_moving") or _player.call("is_moving"):
+	if _player == null or not _player.has_method("is_moving") or not can_attack(_player.call("is_moving")):
 		return false
 	var candidates: Array = get_tree().get_nodes_in_group("enemies")
 	var target := find_nearest_target(candidates, _player.global_position, attack_range)
