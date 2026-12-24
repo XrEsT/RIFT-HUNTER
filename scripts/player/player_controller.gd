@@ -6,11 +6,9 @@ extends CharacterBody2D
 @onready var _joystick: Control = get_node_or_null(joystick_path) as Control
 
 func get_move_vector() -> Vector2:
-	var direction := Vector2.ZERO
+	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	if _joystick != null and _joystick.has_method("get_output"):
-		direction = _joystick.get_output()
-	else:
-		direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+		direction += _joystick.get_output()
 	return direction.limit_length(1.0)
 
 func is_moving() -> bool:
