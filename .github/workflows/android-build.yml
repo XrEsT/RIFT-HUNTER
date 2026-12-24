@@ -70,10 +70,10 @@ jobs:
       - name: Import project resources
         run: godot --headless --editor --path . --quit
 
-      - name: Export debug APK
+      - name: Install Android build template and export debug APK
         run: |
           mkdir -p build
-          godot --headless --path . --export-debug "Android" build/RIFT-HUNTER-debug.apk
+          godot --headless --path . --install-android-build-template --export-debug "Android" build/RIFT-HUNTER-debug.apk
           test -s build/RIFT-HUNTER-debug.apk
 
       - name: Upload APK artifact
