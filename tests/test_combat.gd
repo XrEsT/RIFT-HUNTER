@@ -15,11 +15,11 @@ func _initialize() -> void:
 	assert(selected == near_enemy, "nearest living enemy should be selected")
 	assert(AutoAttack.find_nearest_target([far_enemy], Vector2.ZERO, 50.0) == null, "out-of-range enemy should not be selected")
 
-	var death_count := 0
-	near_enemy.connect("died", func(): death_count += 1)
+	var death_count := [0]
+	near_enemy.connect("died", func(): death_count[0] += 1)
 	near_enemy.call("take_damage", 999.0)
 	near_enemy.call("take_damage", 1.0)
 	assert(not near_enemy.call("is_alive"), "enemy should be dead after lethal damage")
-	assert(death_count == 1, "enemy death signal should fire exactly once")
+	assert(death_count[0] == 1, "enemy death signal should fire exactly once")
 	print("PASS: enemy health and nearest target contract")
 	quit()
