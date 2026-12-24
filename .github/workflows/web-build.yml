@@ -41,10 +41,12 @@ jobs:
           godot --headless --path . --export-release "Web" build/web/index.html
           test -s build/web/index.html
           touch build/web/.nojekyll
-          find build/web -maxdepth 1 -type f -printf '%f %s bytes\n'
+          find build/web -maxdepth 1 -type f -printf '%f %s bytes\\n'
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
