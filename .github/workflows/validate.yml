@@ -39,5 +39,8 @@ jobs:
       - name: Run wave scaling contract test
         run: godot --headless --path . --script res://tests/test_waves.gd
 
+      - name: Run upgrade contract test
+        run: godot --headless --path . --script res://tests/test_upgrades.gd
+
       - name: Smoke-test main scene startup
         run: godot --headless --path . --quit-after 3
