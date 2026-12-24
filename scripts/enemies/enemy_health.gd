@@ -1,8 +1,9 @@
 extends Area2D
 
-signal died
+signal died(xp_reward: int)
 
 @export var max_health: float = 30.0
+@export var xp_reward: int = 5
 
 var current_health: float
 var _alive: bool = true
@@ -17,7 +18,7 @@ func take_damage(amount: float) -> void:
 	current_health = maxf(0.0, current_health - amount)
 	if current_health <= 0.0:
 		_alive = false
-		died.emit()
+		died.emit(xp_reward)
 		queue_free()
 
 func is_alive() -> bool:
