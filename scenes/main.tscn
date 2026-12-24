@@ -44,6 +44,7 @@ next_wave_delay = 2.0
 script = ExtResource("7_hud")
 player_path = NodePath("../Player")
 wave_director_path = NodePath("../WaveDirector")
+attack_path = NodePath("../AutoAttack")
 
 [node name="WaveLabel" type="Label" parent="HUD"]
 offset_left = 24.0
