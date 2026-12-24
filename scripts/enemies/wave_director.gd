@@ -14,7 +14,7 @@ var enemies_remaining: int = 0
 var _player: Node2D
 
 static func get_enemy_count_for_wave(base_count: int, requested_wave: int) -> int:
-	return maxi(1, maxi(1, base_count) + maxi(1, requested_wave) - 2)
+	return maxi(1, maxi(1, base_count) + maxi(1, requested_wave) - 1)
 
 func _ready() -> void:
 	_player = get_node_or_null(player_path) as Node2D
