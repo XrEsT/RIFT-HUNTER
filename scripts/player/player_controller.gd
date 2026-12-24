@@ -10,7 +10,7 @@ func get_move_vector() -> Vector2:
 	if _joystick != null and _joystick.has_method("get_output"):
 		direction = _joystick.get_output()
 	else:
-		direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+		direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	return direction.limit_length(1.0)
 
 func is_moving() -> bool:
