@@ -51,6 +51,9 @@ func try_attack() -> bool:
 	if target == null:
 		return false
 
+	if _player.has_method("play_attack_towards"):
+		_player.call("play_attack_towards", target.global_position)
+
 	var projectile := ProjectileScene.instantiate()
 	projectile.global_position = _player.global_position
 	projectile.set("target", target)
