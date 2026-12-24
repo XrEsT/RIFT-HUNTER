@@ -4,6 +4,9 @@ const EnemyScene = preload("res://scenes/enemies/basic_enemy.tscn")
 const AutoAttack = preload("res://scripts/combat/auto_attack.gd")
 
 func _initialize() -> void:
+	assert(not AutoAttack.can_attack(true), "attacks must be disabled while moving")
+	assert(AutoAttack.can_attack(false), "attacks must be enabled while stationary")
+
 	var near_enemy := EnemyScene.instantiate() as Node2D
 	var far_enemy := EnemyScene.instantiate() as Node2D
 	near_enemy.position = Vector2(30, 0)
@@ -21,5 +24,5 @@ func _initialize() -> void:
 	near_enemy.call("take_damage", 1.0)
 	assert(not near_enemy.call("is_alive"), "enemy should be dead after lethal damage")
 	assert(death_count[0] == 1, "enemy death signal should fire exactly once")
-	print("PASS: enemy health and nearest target contract")
+	print("PASS: enemy health, attack gating and nearest target contract")
 	quit()
