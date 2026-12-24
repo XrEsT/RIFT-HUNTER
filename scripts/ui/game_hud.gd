@@ -9,6 +9,8 @@ const UpgradeSystem = preload("res://scripts/progression/upgrade_system.gd")
 @onready var _wave_label: Label = $WaveLabel
 @onready var _level_label: Label = $LevelLabel
 @onready var _experience_label: Label = $ExperienceLabel
+@onready var _health_label: Label = $HealthLabel
+@onready var _health_bar: ProgressBar = $HealthBar
 
 var _progression: Node
 var _wave_director: Node
@@ -24,6 +26,11 @@ func _ready() -> void:
 	_player = get_node_or_null(player_path)
 	if _player != null:
 		_progression = _player.get_node_or_null("ExperienceSystem")
+		var health_system := _player.get_node_or_null("HealthSystem")
+		if health_system != null:
+			health_system.connect("health_changed", _on_health_changed)
+			health_system.connect("died", _on_player_died)
+			_on_health_changed(float(health_system.get("current_health")), float(health_system.get("max_health")) )
 	if _progression != null:
 		_progression.connect("level_up", _on_level_up)
 		_progression.connect("experience_changed", _on_experience_changed)
@@ -122,3 +129,51 @@ func _on_upgrade_selected(button_index: int) -> void:
 	else:
 		_upgrade_overlay.visible = false
 		get_tree().paused = false
+
+func _on_health_changed(current_health: float, maximum_health: float) -> void:
+	_health_label.text = "HP  %d / %d" % [roundi(current_health), roundi(maximum_health)]
+	_health_bar.max_value = maxf(1.0, maximum_health)
+	_health_bar.value = current_health
+
+func _on_player_died() -> void:
+	get_tree().paused = true
+	var overlay := Control.new()
+	overlay.name = "GameOverOverlay"
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.process_mode = Node.PROCESS_MODE_ALWAYS
+	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(overlay)
+
+	var shade := ColorRect.new()
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.color = Color(0.015, 0.01, 0.03, 0.9)
+	overlay.add_child(shade)
+
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.add_child(center)
+
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(480, 240)
+	center.add_child(panel)
+
+	var layout := VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 24)
+	panel.add_child(layout)
+
+	var heading := Label.new()
+	heading.text = "ОХОТНИК ПАЛ"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 34)
+	layout.add_child(heading)
+
+	var restart := Button.new()
+	restart.text = "ПОПРОБОВАТЬ СНОВА"
+	restart.custom_minimum_size = Vector2(0, 76)
+	restart.add_theme_font_size_override("font_size", 24)
+	restart.pressed.connect(_restart_run)
+	layout.add_child(restart)
+
+func _restart_run() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
