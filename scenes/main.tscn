@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/combat/auto_attack.gd" id="4_attack"]
 [ext_resource type="Script" path="res://scripts/enemies/wave_director.gd" id="5_waves"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/basic_enemy.tscn" id="6_enemy"]
+[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="7_hud"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
@@ -40,6 +41,36 @@ spawn_radius = 210.0
 next_wave_delay = 2.0
 
 [node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("7_hud")
+player_path = NodePath("../Player")
+wave_director_path = NodePath("../WaveDirector")
+
+[node name="WaveLabel" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 300.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0.91, 0.86, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "WAVE  1"
+
+[node name="LevelLabel" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 58.0
+offset_right = 300.0
+offset_bottom = 94.0
+theme_override_colors/font_color = Color(0.91, 0.86, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "LEVEL  1"
+
+[node name="ExperienceLabel" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 92.0
+offset_right = 300.0
+offset_bottom = 126.0
+theme_override_colors/font_color = Color(0.68, 0.83, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "XP  0 / 10"
 
 [node name="VirtualJoystick" parent="HUD" instance=ExtResource("3_joystick")]
 anchor_left = 0.0
