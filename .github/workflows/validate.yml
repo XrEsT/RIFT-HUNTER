@@ -45,6 +45,9 @@ jobs:
       - name: Run enemy AI contract test
         run: godot --headless --path . --script res://tests/test_enemy_ai.gd
 
+      - name: Run player health contract test
+        run: godot --headless --path . --script res://tests/test_player_health.gd
+
       - name: Run upgrade contract test
         run: godot --headless --path . --script res://tests/test_upgrades.gd
 
