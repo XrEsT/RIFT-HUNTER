@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   validate:
-    name: Import and headless startup
+    name: Import, tests and headless startup
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -25,6 +25,9 @@ jobs:
 
       - name: Import and parse project
         run: godot --headless --editor --path . --quit
+
+      - name: Run joystick contract test
+        run: godot --headless --path . --script res://tests/test_joystick.gd
 
       - name: Smoke-test main scene startup
         run: godot --headless --path . --quit-after 3
