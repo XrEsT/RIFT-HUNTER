@@ -1,6 +1,6 @@
 # RIFT HUNTER
 
-2D Action Roguelite / Survival / RPG for Android, built with Godot 4 and GDScript.
+2D Action Roguelite / Survival / RPG for Android and Web, built with Godot 4 and GDScript. The game logic and scenes remain in Godot; Web builds are exported automatically by Godot (no hand-written HTML/JavaScript game code).
 
 ## Project direction
 
@@ -45,6 +45,16 @@ godot --headless --path . --quit-after 3
 ```
 
 The GitHub Actions validation workflow runs the same import, test and startup checks on pushes and pull requests.
+
+## Play in a browser (Godot Web)
+
+The project includes a Godot **Web** export preset. The browser build is generated from the same Godot scenes and GDScript as Android; HTML/WebAssembly files are export output, not a separate HTML game implementation.
+
+The `Godot Web build and deploy` workflow exports the project and publishes it to GitHub Pages whenever `develop` is updated. After GitHub Pages is enabled for this repository with **Settings → Pages → Build and deployment → Source: GitHub Actions**, the development build URL is:
+
+`https://xrest.github.io/RIFT-HUNTER/`
+
+If the repository is private and GitHub does not offer Pages for the current plan, make the repository public or use a Pages-capable plan/hosting option. The source repository can remain private only where the GitHub account/organization plan supports Pages for private repositories.
 
 ## Android debug APK
 
