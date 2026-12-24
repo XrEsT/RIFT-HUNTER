@@ -8,18 +8,21 @@
 - Visual direction: Dark Fantasy
 - Target: Android, portrait orientation (9:16)
 - Combat: move with a virtual joystick; automatic attacks are suspended while moving and begin when the player stops.
-- Core run: arena → waves → experience → choose one of three upgrades → boss → rewards → permanent progression.
+- Core run: arena → waves → experience → choose one of three random upgrades → boss → rewards → permanent progression.
 
-## Current foundation
+## Current mechanics prototype
 
 The `develop` branch contains:
-- Godot 4 project configuration and a placeholder portrait arena.
+- Godot 4.5.1 project configuration and a placeholder portrait arena.
 - Player movement with a touch joystick and desktop arrow-key fallback.
-- One placeholder enemy with health and death state.
+- Basic enemies with health, death state and an experience reward.
 - Nearest-target automatic attack while the player is stationary.
-- Headless contract tests for joystick output, enemy health and nearest-target selection.
+- Sequential enemy waves. The first wave starts with three enemies; each cleared wave adds one enemy.
+- Run experience and level progression. The current thresholds start at 10 XP and increase by 5 XP per level.
+- HUD labels for current wave, level and experience.
+- Headless contract tests for joystick output, combat, experience progression and wave scaling.
 
-This is an early mechanics prototype, not a finished game. Art, waves, experience, upgrade selection, bosses, persistent progression and save data are not implemented yet.
+This is an early mechanics prototype, not a finished game. The three-choice upgrade screen, distinct weapons and abilities, boss encounters, persistent progression, save data and final art are not implemented yet.
 
 ## Open in Godot
 
@@ -36,6 +39,8 @@ From the repository root:
 godot --headless --editor --path . --quit
 godot --headless --path . --script res://tests/test_joystick.gd
 godot --headless --path . --script res://tests/test_combat.gd
+godot --headless --path . --script res://tests/test_progression.gd
+godot --headless --path . --script res://tests/test_waves.gd
 godot --headless --path . --quit-after 3
 ```
 
