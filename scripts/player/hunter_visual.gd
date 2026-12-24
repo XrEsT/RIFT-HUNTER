@@ -19,7 +19,9 @@ func _draw() -> void:
 	var stride := sin(_time * 12.0) * (5.0 if _moving else 0.0)
 	# Ground shadow and cloak silhouette.
 	draw_set_transform(Vector2(0, bob), 0.0, Vector2.ONE)
-	draw_ellipse(Vector2(0, 20), Vector2(23, 10), Color(0.015, 0.01, 0.025, 0.48))
+	draw_set_transform(Vector2(0, 20 + bob), 0.0, Vector2(23, 10))
+	draw_circle(Vector2.ZERO, 1.0, Color(0.015, 0.01, 0.025, 0.48))
+	draw_set_transform(Vector2(0, bob), 0.0, Vector2.ONE)
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(-16, -12), Vector2(-12, -25), Vector2(0, -31),
 		Vector2(13, -24), Vector2(18, -8), Vector2(21, 17),
