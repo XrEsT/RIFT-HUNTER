@@ -41,11 +41,15 @@ godot --headless --path . --quit-after 3
 
 The GitHub Actions validation workflow runs the same import, test and startup checks on pushes and pull requests.
 
-## Android export prerequisites
+## Android debug APK
 
-For local Android export, install the matching Godot 4.5.1 export templates, a supported JDK, and Android SDK command-line/build tools. Configure the Android SDK and Java SDK paths in Godot Editor Settings and install the Android export template matching the exact Godot editor version.
+An Android export preset and a separate GitHub Actions workflow are included. In GitHub, open **Actions → Android debug build → Run workflow** on the `develop` branch. The workflow installs Java 17, Android SDK packages and the Godot 4.5.1 export templates, then uploads a debug APK as a workflow artifact if export succeeds.
 
-CI packaging must use the same pinned Godot version and matching export templates. Do not commit keystores, passwords, signing credentials, or local SDK paths. Store release signing values in GitHub Actions secrets only when a signed release build is introduced.
+The same workflow can also be started by pushing a version tag matching `v*`. A debug APK is for testing; it is not a signed store release.
+
+For local Android export, install the matching Godot 4.5.1 export templates, OpenJDK 17 and Android SDK command-line/build tools. Configure the Android SDK and Java SDK paths in Godot Editor Settings.
+
+Do not commit keystores, passwords, signing credentials, or local SDK paths. Release signing will be configured separately when store distribution is planned.
 
 ## Repository workflow
 
